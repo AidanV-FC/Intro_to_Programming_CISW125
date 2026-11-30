@@ -1,10 +1,6 @@
 #Small solar systems
 
 
-def return_to_menu():
-    input("Press any key to return to the menu...")
-    menu()
-
 def proxima_centauri():
     p_info = {
         "Name": "Proxima Centauri",
@@ -12,8 +8,8 @@ def proxima_centauri():
         "Type": "Red Dwarf",
         "Planets": "2 confirmed planets (Proxima Centauri b and Proxima Centauri c)",
     }
-    print(p_info)
-    return_to_menu()
+    for key, value in p_info.items():
+        print(f"{key}: {value}") 
 
 def barnards_star():
     b_info = {
@@ -22,8 +18,8 @@ def barnards_star():
         "Type": "Red Dwarf",
         "Planets": "1 confirmed planet (Barnard's Star b)",
     }
-    print(b_info)
-    return_to_menu()
+    for key, value in b_info.items():
+        print(f"{key}: {value}")
 
 def trappist_1():
     t_info = {
@@ -32,14 +28,10 @@ def trappist_1():
         "Type": "Red Dwarf",
         "Planets": "7 confirmed planets (TRAPPIST-1b through TRAPPIST-1i)",
     }
-    print(t_info)
-    return_to_menu()
+    for key, value in t_info.items():
+        print(f"{key}: {value}")
 
-    def exit_program():
-        print("Exiting the program...")
-        exit()
-
-def menu():
+while True:
     print("Small Solar Systems Menu")
     print("=====================")
     print("1. View Proxima Centauri")
@@ -54,10 +46,11 @@ def menu():
     elif selection == "3":
         trappist_1()
     elif selection == "4":
-        exit_program()
+        print("Exiting program...")
+        break
     else:
          print("Invalid selection. Please try again.")
-         menu()
+         
              
             
 
