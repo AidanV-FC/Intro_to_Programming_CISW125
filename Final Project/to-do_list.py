@@ -1,26 +1,24 @@
 #To-do list final project
 
-with open("Final Project/to-do_list.txt", "w") as file:
-    file.write("TO-DO LIST:\n")
 
-def add_task():
+def add_task(): #Adds a task to the to-do list
     task = input("Enter a task to add: > ")
-    piority = input("Enter the priority of the task\n 1.) high\n 2.) medium\n 3.) low): > ")
-    if piority == "1":
-        piority = "high"
-    elif piority == "2":
-        piority = "medium"
-    elif piority == "3":
-        piority = "low"
+    priority = input("Enter the priority of the task\n 1.) high\n 2.) medium\n 3.) low): > ") #I originally wanted to use a time-based sorting system, but figured it would be too complex to figure out, so I used priority instead. 
+    if priority == "1":
+        priority = "high"
+    elif priority == "2":
+        priority = "medium"
+    elif priority == "3":
+        priority = "low"
     else:
         print("Invalid input. Please enter 1, 2, or 3.")
         add_task()
-        return
+        return #added this return statement so the function wouldn't continue after an invalid input
     with open("Final Project/to-do_list.txt", "a") as file:
-        file.write(f"- {task} ({piority})\n")
+        file.write(f"- {task} ({priority})\n")
     menu()
 
-def remove_task():
+def remove_task(): #removes a task from the to-do list
     remove = input("Enter the task you want to remove: > ")
     with open("Final Project/to-do_list.txt", "r") as file:
         lines = file.readlines()
@@ -30,14 +28,16 @@ def remove_task():
                 file.write(line)
     menu()
 
-def read_file():
+def read_file(): #reads the to-do list file and displays it sorted by priority
     with open("Final Project/to-do_list.txt", "r") as file:
-        content = file.read()
+        lines = file.readlines()
+        lines.sort(key=lambda x: ("TO-DO LIST:" in x, "high" in x, "medium" in x, "low" in x), reverse=True) #this kinda stumped me at first. I ended up having to look up how to sort a list of strings by a specific word in the string. I ended up finding this short video: https://www.youtube.com/watch?v=HQNiSfb795A. the information I used is at the 4:10 mark, but I did have to change it up a bit for it to work with the file reading.  
+        content = "".join(lines)
         print(content)
     return_to_menu = input("Press any key to return to the menu: > ")
     menu()
 
-def exit_program():
+def exit_program(): #exits the program, as the name suggests
     user_input = input("Do you want to exit? (y/n): > ")
     if user_input.lower() == "y":
         print("Exiting the program...")
@@ -48,8 +48,8 @@ def exit_program():
         print("Invalid input. Please enter 'y' or 'n'.")
         exit()
 
-def menu():
-    for _ in range(1):  # This will run the loop once
+def menu(): #Displays the menu
+    for _ in range(1):  #I was originally going to use a while loop, but changed it since it created more issues. I turned it into a function that uses a for loop instead.
         print("To-Do List Menu:")
         print("=====================")
         print()
