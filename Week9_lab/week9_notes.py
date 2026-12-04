@@ -13,7 +13,7 @@
 
 #"a" = append (adding to)
 #create a file if it dosnt exist
-#adds new text to the end wihtout deleting content
+#adds new text to the end without deleting content
 
 # with open("Week9_lab/stuff.txt", "r") as file:
 #     contents = file.read()
