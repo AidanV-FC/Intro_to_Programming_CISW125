@@ -17,7 +17,7 @@ def create_planet(): #create a planet and save it to the planets.txt file
         create_planet()
         return
     size = int(input("Enter the size/radius of the planet (in km): > "))
-    a = int(input("Enter the planet's gravitational pull (in m/s^2): > ")) #I know this looks kinda scary, but if you want to make an earth-like planet, just enter 9.8.
+    a = float(input("Enter the planet's gravitational pull (in m/s^2): > ")) #I know this looks kinda scary, but if you want to make an earth-like planet, just enter 9.8.
     g = 6.67430e-11 #gravitational constant
     mass = (a * size**2) / g #this will roughly calculate the mass of the planet.
     colors = input("What color(s) is the planet? > ")
