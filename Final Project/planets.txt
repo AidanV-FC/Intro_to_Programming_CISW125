@@ -1,0 +1,18 @@
+USER-GENERATED PLANETS
+==========================
+Planet Name: Avandros
+Type: Gas Giant with rings
+Colors: Various shades of red
+Size: 62000 km
+Mass: 1.382257315373897e+21 kg
+Moons: 72
+Description: A temparate gas giant in its star's habitable zone. Its largest moon is habitable
+=====================
+Planet Name: Duckworld
+Type: Terrestrial 
+Colors: Green and Blue
+Size: 7000 km
+Mass: 7.341593875013111e+18 kg
+Moons: 0
+Description: An Earth-like planet covered by a planet-wide marsh. The main inhabitants are ducks.
+=====================

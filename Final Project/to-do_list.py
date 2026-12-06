@@ -1,4 +1,6 @@
-#To-do list final project
+#To-Do List Final Project by Aidan Valenta
+
+#just a simple to-do list program that adds, removes, and reads tasks from the to-do list text file.
 
 
 def add_task(): #Adds a task to the to-do list
@@ -31,8 +33,10 @@ def remove_task(): #removes a task from the to-do list
 def read_file(): #reads the to-do list file and displays it sorted by priority
     with open("Final Project/to-do_list.txt", "r") as file:
         lines = file.readlines()
-        lines.sort(key=lambda x: ("TO-DO LIST:" in x, "high" in x, "medium" in x, "low" in x), reverse=True) #this kinda stumped me at first. I ended up having to look up how to sort a list of strings by a specific word in the string. I ended up finding this short video: https://www.youtube.com/watch?v=HQNiSfb795A. the information I used is at the 4:10 mark, but I did have to change it up a bit for it to work with the file reading.  
+        lines.sort(key=lambda x: ("high" in x, "medium" in x, "low" in x), reverse=True) #this kinda stumped me at first. I ended up having to look up how to sort a list of strings by a specific word in the string. I ended up finding this short video: https://www.youtube.com/watch?v=HQNiSfb795A. the information I used is at the 4:10 mark, but I did have to change it up a bit for it to work with the file reading.  
         content = "".join(lines)
+        print("TO-DO LIST:") #I used to have this in the text file, but it would be the last line printed when sorted, so I removed it from the txt and printed it before the sorted txt content.
+        print("=====================")
         print(content)
     return_to_menu = input("Press any key to return to the menu: > ")
     menu()
@@ -40,16 +44,16 @@ def read_file(): #reads the to-do list file and displays it sorted by priority
 def exit_program(): #exits the program, as the name suggests
     user_input = input("Do you want to exit? (y/n): > ")
     if user_input.lower() == "y":
-        print("Exiting the program...")
+        print("Exiting program...")
         exit()
     elif user_input.lower() == "n":
         menu()
     else:
         print("Invalid input. Please enter 'y' or 'n'.")
-        exit()
+        exit_program()
 
 def menu(): #Displays the menu
-    for _ in range(1):  #I was originally going to use a while loop, but changed it since it created more issues. I turned it into a function that uses a for loop instead.
+    for i in range(1):  #I was originally going to use a while loop, but changed it since it created more issues. I turned it into a function that uses a for loop instead.
         print("To-Do List Menu:")
         print("=====================")
         print()
